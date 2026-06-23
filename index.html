@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Multi Converter Calculator</title>
+
+<style>
+body{
+  font-family:Arial;
+  text-align:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  perspective:1000px;
+}
+
+.container{
+  width:340px;
+  margin:40px auto;
+  padding:20px;
+  background:rgba(255,255,255,0.08);
+  border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  transform:rotateX(8deg) rotateY(-6deg);
+  transition:0.4s;
+  backdrop-filter:blur(10px);
+}
+
+.container:hover{
+  transform:rotateX(0deg) rotateY(0deg) scale(1.02);
+}
+
+h3{
+  color:#fff;
+  margin-bottom:10px;
+}
+
+button{
+  margin:5px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:linear-gradient(145deg,#38bdf8,#6366f1);
+  color:white;
+  box-shadow:0 6px 15px rgba(0,0,0,0.4);
+  transition:0.2s;
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.05);
+}
+
+button:active{
+  transform:translateY(1px) scale(0.98);
+}
+
+input,select{
+  width:90%;
+  padding:10px;
+  margin:6px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:#0f172a;
+  color:#fff;
+  box-shadow:inset 0 0 10px rgba(0,0,0,0.6);
+}
+
+.section{
+  display:none;
+  animation:fade 0.4s ease-in-out;
+}
+
+.active{
+  display:block;
+}
+
+p{
+  color:#e2e8f0;
+  font-weight:bold;
+}
+
+/* calculator */
+#display{
+  width:95%;
+  padding:15px;
+  font-size:22px;
+  text-align:right;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.calcGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+
+.calcGrid button{
+  padding:15px;
+  font-size:18px;
+}
+
+.wide{
+  grid-column:span 4;
+  background:linear-gradient(145deg,#ef4444,#f97316);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateZ(-50px)}
+  to{opacity:1;transform:translateZ(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h3>Calculator & Converters</h3>
+
+<button onclick="show('calc')">Calculator</button>
+<button onclick="show('currency')">Currency</button>
+<button onclick="show('length')">Length</button>
+<button onclick="show('weight')">Weight</button>
+
+<!-- Calculator -->
+<div id="calc" class="section active">
+<input id="display" type="text" placeholder="0" readonly>
+
+<div class="calcGrid">
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">/</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">*</button>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button onclick="calc()">=</button>
+<button onclick="press('+')">+</button>
+
+<button onclick="clearAll()" class="wide">C</button>
+</div>
+
+<p id="calcResult"></p>
+</div>
+
+<!-- Currency -->
+<div id="currency" class="section">
+<input id="amt" type="number" placeholder="Amount">
+<select id="cur">
+<option value="usd">USD → INR</option>
+<option value="eur">EUR → INR</option>
+</select>
+<button onclick="convertCurrency()">Convert</button>
+<p id="curRes"></p>
+</div>
+
+<!-- Length -->
+<div id="length" class="section">
+<input id="len" type="number" placeholder="Meters">
+<button onclick="convertLength()">To KM / CM</button>
+<p id="lenRes"></p>
+</div>
+
+<!-- Weight -->
+<div id="weight" class="section">
+<input id="wt" type="number" placeholder="Kg">
+<button onclick="convertWeight()">Convert</button>
+<p id="wtRes"></p>
+</div>
+
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* calculator */
+let expr="";
+
+function press(v){
+expr += v;
+document.getElementById("display").value = expr;
+}
+
+function calc(){
+try{
+expr = eval(expr).toString();
+document.getElementById("display").value = expr;
+}catch{
+document.getElementById("display").value = "Error";
+expr="";
+}
+}
+
+function clearAll(){
+expr="";
+document.getElementById("display").value="";
+}
+
+/* currency */
+function convertCurrency(){
+let a=+amt.value;
+if(cur.value=="usd") curRes.innerText = a*83 + " INR";
+if(cur.value=="eur") curRes.innerText = a*90 + " INR";
+}
+
+/* length */
+function convertLength(){
+let m=+len.value;
+lenRes.innerText = (m/1000)+" KM | "+(m*100)+" CM";
+}
+
+/* weight */
+function convertWeight(){
+let k=+wt.value;
+wtRes.innerText = (k*1000)+" g | "+(k*2.205)+" lb";
+}
+</script>
+
+</body>
+</html>
